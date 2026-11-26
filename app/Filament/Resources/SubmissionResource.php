@@ -14,13 +14,14 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class SubmissionResource extends Resource
 {
     protected static ?string $model = Submission::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
-    protected static ?string $navigationGroup = 'Project Management';
+    protected static string|UnitEnum|null $navigationGroup = 'Project Management';
     protected static ?int $navigationSort = 4;
 
     public static function form(Form $form): Form

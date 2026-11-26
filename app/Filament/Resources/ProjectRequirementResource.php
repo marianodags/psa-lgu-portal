@@ -10,13 +10,14 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ProjectRequirementResource extends Resource
 {
     protected static ?string $model = ProjectRequirement::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static ?string $navigationGroup = 'Project Management';
+    protected static string|UnitEnum|null $navigationGroup = 'Project Management';
     protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form

@@ -4,23 +4,50 @@
 
 @section('content')
 <!-- Hero Section -->
-<section class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white py-20 lg:py-32">
+<section class="bg-[var(--color-gray-900)] text-white py-20 lg:py-32">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-4xl mx-auto">
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+            <div class="flex items-center justify-center gap-4 mb-6">
+                <span class="text-3xl lg:text-4xl font-bold text-green-400">P</span>
+                <span class="text-3xl lg:text-4xl font-bold text-orange-400">P</span>
+                <span class="text-3xl lg:text-4xl font-bold text-gray-200">A</span>
+                <span class="hidden lg:inline-block text-lg leading-tight text-gray-200 font-medium uppercase tracking-tighter ml-2">
+                    PROVINCIAL<br>PRODUCT ACCOUNTS
+                </span>
+                <div class="w-1 h-12 bg-white/20 mx-2"></div>
+                <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold text-xs leading-none">
+                    PLDS<br>SBR
+                </div>
+            </div>
+            <h1 class="text-display font-display font-extrabold mb-6">
                 PSA–LGU Submission and Monitoring Portal
             </h1>
-            <p class="text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-                A centralized platform for managing and monitoring LGU submissions to the Philippine Statistics Authority.
+            <p class="text-body-lg text-white/80 mb-10 max-w-2xl mx-auto">
+                A centralized platform for managing and monitoring LGU submissions for
+                <strong>Provincial Product Accounts (PPA)</strong> and
+                <strong>PSA–LGU Data Sharing for the Statistical Business Register (PLDS-SBR)</strong>.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ route('lgu.directory') }}"
-                   class="bg-white text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition shadow-lg">
-                    Find Your LGU
+                <a href="{{ route('dashboard.ppa') }}"
+                   class="btn btn-primary btn-lg flex items-center gap-2 shadow-medium">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    PPA Dashboard
                 </a>
-                <a href="{{ route('guidelines') }}"
-                   class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
-                    Submission Guidelines
+                <a href="{{ route('dashboard.plds') }}"
+                   class="btn btn-primary btn-lg flex items-center gap-2 shadow-medium" style="background-color: var(--color-primary);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    PLDS-SBR Dashboard
+                </a>
+                <a href="{{ route('submissions.business-masterlist') }}"
+                   class="btn btn-secondary btn-lg flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                    Submit Data
                 </a>
             </div>
         </div>
@@ -28,140 +55,168 @@
 </section>
 
 <!-- Statistics Section -->
-<section class="py-16 bg-gray-50">
+<section class="py-16 bg-[var(--color-background)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-6">
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 text-center">
-                <div class="text-3xl sm:text-4xl font-bold text-blue-900">{{ $stats['total_lgus'] }}</div>
-                <div class="text-gray-600 mt-1">Total LGUs</div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-8 gap-6">
+            <div class="card text-center xl:col-span-2">
+                <div class="text-display font-display font-bold" style="color: var(--color-primary);">{{ $stats['total_lgus'] }}</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Total LGUs</div>
             </div>
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 text-center">
-                <div class="text-3xl sm:text-4xl font-bold text-blue-900">{{ $stats['total_submissions'] }}</div>
-                <div class="text-gray-600 mt-1">Total Submissions</div>
+            <div class="card text-center xl:col-span-2">
+                <div class="text-display font-display font-bold" style="color: var(--color-success);">{{ $stats['total_projects'] }}</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Total Projects</div>
             </div>
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 text-center">
-                <div class="text-3xl sm:text-4xl font-bold text-green-600">{{ $stats['submitted'] }}</div>
-                <div class="text-gray-600 mt-1">Submitted</div>
+            <div class="card text-center xl:col-span-2">
+                <div class="text-display font-display font-bold" style="color: var(--color-warning);">{{ $stats['total_requirements'] }}</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Data Requirements</div>
             </div>
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 text-center">
-                <div class="text-3xl sm:text-4xl font-bold text-yellow-600">{{ $stats['pending'] }}</div>
-                <div class="text-gray-600 mt-1">Pending</div>
+            <div class="card text-center xl:col-span-2">
+                <div class="text-display font-display font-bold" style="color: var(--color-secondary);">{{ $stats['expected_submissions'] }}</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Expected Submissions</div>
             </div>
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 text-center">
-                <div class="text-3xl sm:text-4xl font-bold text-red-600">{{ $stats['overdue'] }}</div>
-                <div class="text-gray-600 mt-1">Overdue</div>
+            <div class="card text-center">
+                <div class="text-display font-display font-bold" style="color: var(--color-primary);">{{ $stats['submitted'] }}</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Submitted</div>
+            </div>
+            <div class="card text-center">
+                <div class="text-display font-display font-bold" style="color: var(--color-success);">{{ $stats['approved'] }}</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Approved</div>
+            </div>
+            <div class="card text-center">
+                <div class="text-display font-display font-bold" style="color: var(--color-warning);">{{ $stats['pending'] }}</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Pending</div>
+            </div>
+            <div class="card text-center">
+                <div class="text-display font-display font-bold" style="color: var(--color-error);">{{ $stats['returned'] }}</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Returned</div>
+            </div>
+            <div class="card text-center xl:col-span-2 lg:col-span-4">
+                <div class="text-display font-display font-bold" style="color: var(--color-secondary);">{{ $stats['completion_percentage'] }}%</div>
+                <div class="text-sm text-[var(--color-tertiary)] mt-1">Completion Rate</div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Submission Announcements -->
-<section class="py-16">
+<!-- Project Overview -->
+<section class="py-16 bg-[var(--color-background)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-bold text-gray-900">Active Submission Programs</h2>
-            <a href="{{ route('lgu.directory') }}" class="text-blue-600 hover:text-blue-800 font-medium">View All →</a>
-        </div>
-
-        @if($programs->count() > 0)
-            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                @foreach($programs as $program)
-                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition">
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="text-lg font-semibold text-gray-900">{{ $program->title }}</h3>
-                            <span class="px-2 py-1 text-xs font-medium rounded-full
-                                {{ $program->status === 'Active' ? 'bg-green-100 text-green-800' :
-                                   ($program->status === 'Draft' ? 'bg-gray-100 text-gray-800' : 'bg-red-100 text-red-800') }}">
-                                {{ $program->status }}
-                            </span>
-                        </div>
-                        <p class="text-gray-600 text-sm mb-4">{{ Str::limit($program->description, 120) }}</p>
-                        <div class="space-y-2 text-sm text-gray-600 mb-4">
-                            <div class="flex items-center gap-2">
-                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                </svg>
-                                <span>Opens: {{ $program->opening_date->format('M d, Y') }}</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                <span class="{{ $program->isOverdue() ? 'text-red-600 font-medium' : '' }}">
-                                    Deadline: {{ $program->deadline->format('M d, Y') }}
-                                </span>
-                            </div>
-                        </div>
-                        <a href="{{ route('lgu.directory') }}"
-                           class="block text-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                            Find Your Submission Link →
-                        </a>
+        <h2 class="text-headline font-heading mb-10">Projects</h2>
+        <div class="grid gap-8 lg:grid-cols-2">
+            <!-- PPA Project Card -->
+            @if($ppa)
+                <a href="{{ route('dashboard.ppa') }}" class="card-elevated block hover:shadow-large transition-shadow duration-200">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="text-3xl lg:text-4xl font-bold text-green-400">P</span>
+                        <span class="text-3xl lg:text-4xl font-bold text-orange-400">P</span>
+                        <span class="text-3xl lg:text-4xl font-bold text-gray-200">A</span>
+                        <span class="hidden md:inline-block text-lg leading-tight text-[var(--color-tertiary)] font-medium uppercase tracking-tighter">
+                            PROVINCIAL<br>PRODUCT ACCOUNTS
+                        </span>
                     </div>
-                @endforeach
-            </div>
-        @else
-            <div class="text-center py-12">
-                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                </svg>
-                <h3 class="mt-2 text-sm font-medium text-gray-900">No active programs</h3>
-                <p class="mt-1 text-sm text-gray-500">There are currently no active submission programs.</p>
-            </div>
-        @endif
+                    <h3 class="text-subhead font-heading mb-4">Provincial Product Accounts (PPA)</h3>
+                    <p class="text-body text-[var(--color-tertiary)] mb-6">Monitor 4 data requirements across 3 reference years for all 27 LGUs.</p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 rounded-lg" style="background-color: var(--color-success-bg);">
+                            <p class="text-headline font-heading" style="color: var(--color-success);">{{ $ppa->requirements->where('is_active', true)->count() }}</p>
+                            <p class="text-sm text-[var(--color-tertiary)]">Requirements</p>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background-color: var(--color-primary-light);">
+                            <p class="text-headline font-heading" style="color: var(--color-primary);">
+                                {{ $ppa->requirements->where('is_active', true)->sum(fn($r) => $r->referenceYears->where('is_active', true)->count()) }}
+                            </p>
+                            <p class="text-sm text-[var(--color-tertiary)]">Reference Years</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach($ppa->requirements->where('is_active', true)->sortBy('sort_order') as $req)
+                            <span class="chip chip-filter">{{ $req->name }}</span>
+                        @endforeach
+                    </div>
+                </a>
+            @endif
+
+            <!-- PLDS-SBR Project Card -->
+            @if($plds)
+                <a href="{{ route('dashboard.plds') }}" class="card-elevated block hover:shadow-large transition-shadow duration-200">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold text-xs leading-none">
+                            PLDS<br>SBR
+                        </div>
+                    </div>
+                    <h3 class="text-subhead font-heading mb-4">PLDS-SBR</h3>
+                    <p class="text-body text-[var(--color-tertiary)] mb-6">Monitor Business Masterlist for Statistical Business Register across 2 reference years.</p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 rounded-lg" style="background-color: var(--color-primary-light);">
+                            <p class="text-headline font-heading" style="color: var(--color-primary);">{{ $plds->requirements->where('is_active', true)->count() }}</p>
+                            <p class="text-sm text-[var(--color-tertiary)]">Requirements</p>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background-color: var(--color-secondary-light);">
+                            <p class="text-headline font-heading" style="color: var(--color-secondary);">
+                                {{ $plds->requirements->where('is_active', true)->sum(fn($r) => $r->referenceYears->where('is_active', true)->count()) }}
+                            </p>
+                            <p class="text-sm text-[var(--color-tertiary)]">Reference Years</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach($plds->requirements->where('is_active', true)->sortBy('sort_order') as $req)
+                            <span class="chip chip-filter">{{ $req->name }} ({{ $req->referenceYears->where('is_active', true)->pluck('year')->join(', ') }})</span>
+                        @endforeach
+                    </div>
+                </a>
+            @endif
+        </div>
     </div>
 </section>
 
-<!-- LGU Directory Preview -->
-<section class="py-16 bg-gray-50">
+<!-- Quick Actions -->
+<section class="py-16 bg-[var(--color-gray-50)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-bold text-gray-900">LGU Directory</h2>
-            <a href="{{ route('lgu.directory') }}" class="text-blue-600 hover:text-blue-800 font-medium">View All LGUs →</a>
-        </div>
+        <h2 class="text-headline font-heading text-center mb-10">Quick Actions</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <a href="{{ route('submissions.business-masterlist') }}"
+               class="card text-center hover:shadow-medium transition-shadow duration-200">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center" style="background-color: var(--color-primary-light);">
+                    <svg class="w-7 h-7" style="color: var(--color-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                </div>
+                <h3 class="text-subhead font-heading mb-2">Submit Data</h3>
+                <p class="text-body text-[var(--color-tertiary)]">Upload your LGU submissions for PPA or PLDS-SBR</p>
+            </a>
 
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">LGU</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Province</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Region</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @foreach($recentLgus as $lgu)
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $lgu->name }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $lgu->province->name ?? 'N/A' }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $lgu->region->name }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="px-2 py-1 text-xs font-medium rounded-full
-                                        {{ $lgu->type === 'City' ? 'bg-blue-100 text-blue-800' :
-                                           ($lgu->type === 'Municipality' ? 'bg-green-100 text-green-800' : 'bg-purple-100 text-purple-800') }}">
-                                        {{ $lgu->type }}
-                                    </span>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    @if($lgu->hasSubmissionLink())
-                                        <a href="{{ $lgu->submission_url }}" target="_blank" rel="noopener noreferrer"
-                                           class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition">
-                                            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                            </svg>
-                                            Submit
-                                        </a>
-                                    @else
-                                        <span class="text-xs text-gray-500">Link not available</span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
+            <a href="{{ route('dashboard.ppa') }}"
+               class="card text-center hover:shadow-medium transition-shadow duration-200">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center" style="background-color: var(--color-success-bg);">
+                    <svg class="w-7 h-7" style="color: var(--color-success);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-subhead font-heading mb-2">PPA Dashboard</h3>
+                <p class="text-body text-[var(--color-tertiary)]">Monitor PPA submission status across all LGUs</p>
+            </a>
+
+            <a href="{{ route('dashboard.plds') }}"
+               class="card text-center hover:shadow-medium transition-shadow duration-200">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center" style="background-color: var(--color-primary-light);">
+                    <svg class="w-7 h-7" style="color: var(--color-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-subhead font-heading mb-2">PLDS-SBR Dashboard</h3>
+                <p class="text-body text-[var(--color-tertiary)]">Monitor PLDS-SBR submission status across all LGUs</p>
+            </a>
+
+            <a href="{{ route('lgu.directory') }}"
+               class="card text-center hover:shadow-medium transition-shadow duration-200">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center" style="background-color: var(--color-secondary-light);">
+                    <svg class="w-7 h-7" style="color: var(--color-secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-subhead font-heading mb-2">LGU Directory</h3>
+                <p class="text-body text-[var(--color-tertiary)]">Browse all 27 LGUs of Zamboanga del Norte</p>
+            </a>
         </div>
     </div>
 </section>

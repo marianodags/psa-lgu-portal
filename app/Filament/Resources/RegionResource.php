@@ -12,13 +12,14 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use UnitEnum;
 
 class RegionResource extends Resource
 {
     protected static ?string $model = Region::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-map';
-    protected static ?string $navigationGroup = 'Geographic Setup';
+    protected static string|UnitEnum|null $navigationGroup = 'Geographic Setup';
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form

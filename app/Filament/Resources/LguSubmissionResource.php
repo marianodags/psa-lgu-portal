@@ -10,13 +10,14 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class LguSubmissionResource extends Resource
 {
     protected static ?string $model = LguSubmission::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
-    protected static ?string $navigationGroup = 'Submission Management';
+    protected static string|UnitEnum|null $navigationGroup = 'Submission Management';
     protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form

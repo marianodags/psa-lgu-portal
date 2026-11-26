@@ -28,6 +28,11 @@ class SubmissionHistory extends Model
         return $this->belongsTo(User::class, 'changed_by');
     }
 
+    public function changedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'changed_by');
+    }
+
     public function getStatusChangeDescriptionAttribute(): string
     {
         return "Changed from {$this->old_status} to {$this->new_status}";

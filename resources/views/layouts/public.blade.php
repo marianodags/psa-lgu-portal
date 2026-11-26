@@ -7,6 +7,13 @@
 
     <title>{{ config('app.name', 'PSA–LGU Submission and Monitoring Portal') }} @yield('title')</title>
 
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- DocuForge Fonts: Plus Jakarta Sans, Inter, Fira Code -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
     @fonts
 
     <!-- Styles / Scripts -->
@@ -14,46 +21,9 @@
 
     @stack('styles')
 </head>
-<body class="bg-white text-gray-900 antialiased">
-    <!-- Header -->
-    <header class="bg-blue-900 text-white shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center">
-                    <a href="{{ route('home') }}" class="text-xl font-bold">
-                        PSA–LGU Submission & Monitoring Portal
-                    </a>
-                </div>
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="{{ route('home') }}" class="hover:text-blue-200 transition">Home</a>
-                    <a href="{{ route('guidelines') }}" class="hover:text-blue-200 transition">Submission Guidelines</a>
-                    <a href="{{ route('lgu.directory') }}" class="hover:text-blue-200 transition">LGU Directory</a>
-                    <a href="{{ route('contact') }}" class="hover:text-blue-200 transition">Contact</a>
-                    <a href="{{ route('admin.login') }}" class="bg-blue-700 hover:bg-blue-600 px-4 py-2 rounded transition">
-                        PSA Admin Login
-                    </a>
-                </nav>
-                <div class="md:hidden">
-                    <button type="button" class="text-white" wire:click="toggleMobileMenu">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Mobile Menu -->
-    <div class="md:hidden bg-blue-800" x-show="showMobileMenu" x-transition:enter="transition ease-out duration-200" x-transition:leave="transition ease-in duration-150">
-        <div class="px-4 py-4 space-y-2">
-            <a href="{{ route('home') }}" class="block py-2 hover:bg-blue-700 rounded">Home</a>
-            <a href="{{ route('guidelines') }}" class="block py-2 hover:bg-blue-700 rounded">Submission Guidelines</a>
-            <a href="{{ route('lgu.directory') }}" class="block py-2 hover:bg-blue-700 rounded">LGU Directory</a>
-            <a href="{{ route('contact') }}" class="block py-2 hover:bg-blue-700 rounded">Contact</a>
-            <a href="{{ route('admin.login') }}" class="block py-2 bg-blue-600 rounded text-center">PSA Admin Login</a>
-        </div>
-    </div>
+<body class="bg-[var(--color-background)] text-[var(--color-gray-900)] antialiased font-body" x-data="{ showMobileMenu: false }">
+    <!-- Main Navigation Bar -->
+    @include('components.navbar')
 
     <!-- Main Content -->
     <main class="min-h-screen">
@@ -72,9 +42,19 @@
                     <h4 class="text-white text-lg font-semibold mb-4">Quick Links</h4>
                     <ul class="space-y-2 text-sm">
                         <li><a href="{{ route('home') }}" class="hover:text-white transition">Home</a></li>
-                        <li><a href="{{ route('guidelines') }}" class="hover:text-white transition">Guidelines</a></li>
-                        <li><a href="{{ route('lgu.directory') }}" class="hover:text-white transition">LGU Directory</a></li>
+                        <li><a href="{{ route('submissions.business-masterlist') }}" class="hover:text-white transition">Business Masterlist</a></li>
+                        <li><a href="{{ route('dashboard.ppa') }}" class="hover:text-white transition">PPA Dashboard</a></li>
+                        <li><a href="{{ route('dashboard.plds') }}" class="hover:text-white transition">PLDS-SBR Dashboard</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-semibold mb-4">Projects</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{{ route('about.ppa') }}" class="hover:text-white transition">About PPA</a></li>
+                        <li><a href="{{ route('about.plds') }}" class="hover:text-white transition">About PLDS-SBR</a></li>
+                        <li><a href="{{ route('psic') }}" class="hover:text-white transition">2019 PSIC</a></li>
+                        <li><a href="{{ route('ppa.results') }}" class="hover:text-white transition">PPA Results</a></li>
                     </ul>
                 </div>
                 <div>
@@ -84,14 +64,6 @@
                         <li>PSA Complex, East Avenue</li>
                         <li>Diliman, Quezon City</li>
                         <li>Email: lgu-submissions@psa.gov.ph</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white text-lg font-semibold mb-4">Legal</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#" class="hover:text-white transition">Privacy Notice</a></li>
-                        <li><a href="#" class="hover:text-white transition">Terms of Use</a></li>
-                        <li><a href="#" class="hover:text-white transition">Accessibility</a></li>
                     </ul>
                 </div>
             </div>

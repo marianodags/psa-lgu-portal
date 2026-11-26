@@ -10,13 +10,14 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class LguResource extends Resource
 {
     protected static ?string $model = Lgu::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-library';
-    protected static ?string $navigationGroup = 'Geographic Setup';
+    protected static string|UnitEnum|null $navigationGroup = 'Geographic Setup';
     protected static ?int $navigationSort = 3;
 
     public static function form(Form $form): Form
